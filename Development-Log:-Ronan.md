@@ -8,31 +8,31 @@ IntelliJ was chosen over Eclipse as the IDE of choice for the project. After som
 
 Designed the class and methods structure, trying to adhere to OO principles, to make unit testing easy, and hopefully to be much better designed than the structure of the old project code
 
-**Feb 25th**
+**Feb 25th:**
 
 Added the FrameTimeMangager class, with code refactored in from the old project, and unit tests to serve as an example for the remaining unit tests for the project.
 
-**Feb 26th to Mar 2nd**
+**Feb 26th to Mar 2nd:**
 
 Added more code skeletons, with unit test instructions.
 
-**Mar 4th**
+**Mar 4th:**
 
 Began refactoring in code into the previously made skeletons. The unit tests were very helpful here, ensuring that the code was refactored properly, and that the old code actually worked in the first place.
 
-**Mar 6th**
+**Mar 6th:**
 
 Some test cases had to be adjusted, as the format of the images read in did not match the format of the images that would in the future be read in from the PiCamFrameStreamer class.
 
 This raised the question of how a person developing unit tests with the test-driven development process (ie. tests written before the code that's supposed to pass the tests) knows that his tests work correctly. If a unit test case has bugs, it may cause confusion when the test case later fails despite the code being tested working correctly.
 
-**Mar 10th**
+**Mar 10th:**
 
 Continued adding CarData related code. Wrote CarEstimate.generateCarEstimate from scratch because the old project code was too messy to refactor.
 
 Made use of git branches: began the above work in college on my netbook, created a branch "ronan-unfinished-work" to push to so I could continue working at home on my desktop, leaving the master branch free of broken and unfinished code. Git branches proved to be very useful and straightforward to use.
 
-**Mar 11**
+**Mar 11th:**
 
 Continued to refactor old code and fix bugs as Tommey continued to develop the corresponding unit tests.
 
@@ -40,12 +40,28 @@ Some more confusion was caused when unit tests presented bugs. However at least 
 
 Added in more code from the old project, this time postponing adding corresponding unit tests as we'd like to get the whole project up and running first.
 
-**Mar 12**
+**Mar 12th:**
 
 Fixed a bug exposed by a unit test, again showing the usefulness of having unit tests.
 
 On another branch testing-tools, added a frame overlay tool to give visual feedback of how well the code is running. Since it's impractical to automatically test some things (ie. the algorithm we'll have to write in the future that gives a good estimate of where the car's registration plate is), I hope we can develop manual testing tools to measure the performance of these things.
 
-**Mar 16**
+**Mar 16th:**
 
 Began writing this development log, as the project is lacking in this type of material (all log entries above were written today, future logs should be written ASAP).
+
+**Mar 17th and 18th:**
+
+Did a lot of work, moving towards getting the project up and running.
+
+Filled out the main loop of the program, using a single thread with wait/notify. The old project code spawned a new thread on every frame. Spawning 25 threads every second seemed inefficient, so hopefully this is a much better approach.
+
+Continued refactoring in and tweaking old code to get things up and running. Finally was able to run the program on the Raspberry Pi, saving frames that had movement in them.
+
+On the topic of **remote deployment**, it seems to me that building the project with maven, transferring the jar over SFTP, and running it over SSH works just fine. We can always write a script to automate this more later if needed.
+
+Completely rewrote the noise removal code, using Deques instead of traditional recursion, solving the StackOverflowError issue (also made use of Github issues for this).
+
+Began documenting the code by writing Javadoc and comments for the FrameUtils class. I think we need to decide on how many line comments there should be; perhaps we should only use line comments to clarify confusing/complicated code?
+
+The next thing to be done today or tomorrow for the project is to write up more information for the wiki/readme/etc.
