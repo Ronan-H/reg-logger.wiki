@@ -1,6 +1,6 @@
 This series of log entries shows what I worked on with the project over time, and what my thoughts were throughout.
 
-**Feb 19th to Feb 21st **
+**Feb 19th to Feb 21st**
 
 In the beginning week, we discussed which programs we planned to use for the different parts of the project. Were using IntelliJ for coding the tests and main java code, mysql for the database and we considered using python for incorporating the library which reads the car registration plates. We decided against it and to do it in java as there was very little difference between the code, so no real beneficial reason to switch language for it.
 
