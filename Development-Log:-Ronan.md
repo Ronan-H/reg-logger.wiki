@@ -64,4 +64,20 @@ Completely rewrote the noise removal code, using Deques instead of traditional r
 
 Began documenting the code by writing Javadoc and comments for the FrameUtils class. I think we need to decide on how many line comments there should be; perhaps we should only use line comments to clarify confusing/complicated code?
 
-The next thing to be done today or tomorrow for the project is to write up more information for the wiki/readme/etc.
+-> *Clarified on 20th March:* The above is fine, ie. every single line doesn't need a comment explaining it. Obvious code doesn't need to be commented, and also one comment can help explain multiple lines of code at once.
+
+**Mar 19th and 20th**
+
+Adjusted the above mentioned noise removal code to use arrays instead of Deques, essentially doing the same thing the Deques did, but with some advantages...
+
+* push() and pop() replaced with array operations
+  * Note that both the methods above involve calling *further* methods, addFirst() and removeFirst(), both of which perform several operations to ensure that, for example, popping an empty Deque doesn't throw a vague error
+* No need for ArrayDeque's underlying dynamic resizing, which is relatively expensive
+
+And some disadvantages...
+
+* Mostly, the code is harder to understand
+
+I believe this new algorithm uses more memory for frames with less noise, but less memory for frames with more noise. However, the memory usage for either algorithm isn't too significant.
+
+The new algorithm is several times faster than the old one. Perhaps we could write a wiki page explaining why we believe that efficiency is key for the project.
