@@ -83,11 +83,13 @@ I believe this new algorithm uses more memory for frames with less noise, but le
 The new algorithm is several times faster than the old one. Perhaps we could write a wiki page explaining why we believe that efficiency is key for the project.
 
 **Mar 22nd:**
+
 Removed frame scaling. The old project code streamed images in a higher resolution, before scaling them down (we had it set to 60%) to process them. I think the idea was to counteract the JPEG compression from using MJPEG, and maybe a couple of other small reasons, but ultimately I decided it's better to remove scaling to simplify the code, and improve performance. (Frames are now just streamed at a lower resolution to begin with)
 
 Created a simple manual test for noise removal, to ensure the changes made to the noise removal algorithm (mentioned above) didn't stop it from functioning correctly. This is one of those cases where I thought a manual test makes more sense than an automated test, it's easier to see at a glance that the right amount of noise has been removed, creating an automated test for this would be cumbersome.
 
 **Mar 25th:**
+
 Continued pushing to get the project up and running as early as possible.
 
 Added in old shadow removal code (effectively a heuristic algorithm to help get a better estimate of where the car's registration plate actually is in the image). Decided this is probably fine instead of something more complicated, contrary to [issue #2](https://github.com/Ronan-H/reg-logger/issues/2)
