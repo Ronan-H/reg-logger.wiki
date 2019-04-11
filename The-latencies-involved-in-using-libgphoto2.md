@@ -17,3 +17,5 @@ I also compiled libgphoto2 myself instead of getting it through a package manage
 I also switched to the Nikon camera's "M" mode, where shutter speed and aperture can be fixed, which I think may prevent the camera from taking time to adjust these settings before capturing an image (although this is just a guess).
 
 After making these changes, cars are now reliably in the same spot when the image is captured.
+
+It may be possible to change how the remote-camera project uses libgphoto2 to drastically decrease the latency, with the right settings - the camera takes a photo immediately if I press the button on it.
