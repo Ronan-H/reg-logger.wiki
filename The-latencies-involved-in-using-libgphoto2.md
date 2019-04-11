@@ -18,4 +18,8 @@ I also switched to the Nikon camera's "M" mode, where shutter speed and aperture
 
 After making these changes, cars are now reliably in the same spot when the image is captured.
 
-It may be possible to change how the remote-camera project uses libgphoto2 to drastically decrease the latency, with the right settings - the camera takes a photo immediately if I press the button on it.
+It may be possible to change how the remote-camera project uses libgphoto2 to drastically decrease the latency, with the right settings - the camera takes a photo immediately if I press the button on it. Or perhaps the Nikon camera I'm using isn't capable of reacting quickly to requests over USB, in which case trying a different DSLR camera may help.
+
+Some threads discussing the delay in using libgphoto2 to capture images:
+* https://github.com/gphoto/libgphoto2/issues/82
+* https://sourceforge.net/p/gphoto/mailman/message/32703014/
