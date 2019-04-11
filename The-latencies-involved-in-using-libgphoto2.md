@@ -12,6 +12,8 @@ Worse than that, with the wrong setup, the latency in capturing an image can be 
 
 Today on April 10th, I managed to at least make the latency consistent. I think the main problem was that in the DSLRCamera class of the remote-capture project, the camera was being initialized every time an image was to be captured. Instead, I initialized the camera in the constructor. This seemed to help a lot.
 
+I also compiled libgphoto2 myself instead of getting it through a package manager, meaning it's using a build from this year instead of 2016, which may have made a difference.
+
 I also switched to the Nikon camera's "M" mode, where shutter speed and aperture can be fixed, which I think may prevent the camera from taking time to adjust these settings before capturing an image (although this is just a guess).
 
 After making these changes, cars are now reliably in the same spot when the image is captured.
