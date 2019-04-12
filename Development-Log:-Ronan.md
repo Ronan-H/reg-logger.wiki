@@ -88,10 +88,28 @@ Removed frame scaling. The old project code streamed images in a higher resoluti
 
 Created a simple manual test for noise removal, to ensure the changes made to the noise removal algorithm (mentioned above) didn't stop it from functioning correctly. This is one of those cases where I thought a manual test makes more sense than an automated test, it's easier to see at a glance that the right amount of noise has been removed, creating an automated test for this would be cumbersome.
 
-**Mar 25th:**
+**Mar 25th to Mar 28th:**
 
 Continued pushing to get the project up and running as early as possible.
 
 Added in old shadow removal code (effectively a heuristic algorithm to help get a better estimate of where the car's registration plate actually is in the image). Decided this is probably fine instead of something more complicated, contrary to [issue #2](https://github.com/Ronan-H/reg-logger/issues/2)
 
 Added the remote camera code, again refactoring as I was going along as with how the rest of the old project code was added in.
+
+Added the reg_logging subpackage with classes relating to logging car passes, either to disk (CarPassFileSystem) or to a database (CarPassDatabase), both of which implement the CarPassLogger interface to allow easy switching between the two.
+
+At this point the system functions, and will capture any cars going past and log the pass details to disk.
+
+**Apr 6th:**
+
+Tommey wrote the code for CarPassDatabase today while I tried to adjust some variables to get the system working well enough to make a video for the presentation. For some reason, the capture wait time accuracy seemed to have gotten much worse with whatever changes were made in the last few days, since it was working pretty well before.
+
+I wrote about these issues on another wiki page, [[here|The-latencies-involved-in-using-libgphoto2]].
+
+We ran out of sunlight before I could fix the accuracy so we didn't get a change to make the video.
+
+**Apr 9th to Apr 11th:**
+
+Still making adjustments to improve the capture accuracy, talked about what I did to fix it [[here|The-latencies-involved-in-using-libgphoto2]].
+
+[This issue](https://github.com/Ronan-H/reg-logger/issues/5) has proved to be more of an issue than previously thought, with frames being read in before the previous frame finished processing pretty frequently.
